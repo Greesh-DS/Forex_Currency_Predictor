@@ -85,8 +85,3 @@ model = joblib.load('models/EUR_Prophet.pkl')
 docker build -t forex_predictor .
 docker run -p 8501:8501 forex_predictor
 ```
-**License**
-- Add a `LICENSE` file if you intend to open-source this project.
-
----
-Created `README.md` at the project root. Feel free to tell me if you want a shorter README, extra sections (API, CONTRIBUTING), or I should commit the file to git and run tests.
