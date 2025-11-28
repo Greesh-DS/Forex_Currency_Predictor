@@ -38,12 +38,6 @@ python -m venv .\tf_env
 pip install -r requirements.txt
 ```
 
-3. (Optional) If Prophet fails to install via the main requirements, try installing it separately:
-
-```powershell
-pip install prophet
-```
-
 **Run the notebook**
 - Open `Forex_Currency_Prediction.ipynb` in Jupyter or VS Code and run cells in order. The notebook performs preprocessing, trains models, evaluates them, and writes results to `models/` and the CSV summary files.
 
@@ -91,15 +85,6 @@ model = joblib.load('models/EUR_Prophet.pkl')
 docker build -t forex_predictor .
 docker run -p 8501:8501 forex_predictor
 ```
-
-Adjust ports if the app uses a different port.
-
-**Notes & Next steps**
-- Ensure `data/Foreign_Exchange_Rates.xls` is present and accessible; the notebook expects a path similar to `C:/Users/grees/DSAI/Forex_forecast/data/Foreign_Exchange_Rates.xls` in the example cells.
-- Check `requirements.txt` and pin versions where necessary (especially for `tensorflow`, `xgboost` and `prophet`) to avoid installation issues.
-- Consider adding a small CLI or `predict.py` that loads `best_models.pkl` and provides a simple prediction interface for a given currency and recent values.
-- Add a short `README` section describing expected input data format (columns and date format) if you plan to share the repo.
-
 **License**
 - Add a `LICENSE` file if you intend to open-source this project.
 
